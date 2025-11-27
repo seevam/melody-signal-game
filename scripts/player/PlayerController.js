@@ -2,17 +2,17 @@ export default class PlayerController {
     constructor(scene, x, y) {
         this.scene = scene;
 
-        // Create player sprite (placeholder - will be replaced with actual sprite)
-        this.sprite = scene.physics.add.sprite(x, y, null);
+        // Create a simple rectangle as placeholder texture (if it doesn't exist)
+        if (!scene.textures.exists('player')) {
+            const graphics = scene.add.graphics();
+            graphics.fillStyle(0x4a90e2, 1);
+            graphics.fillRect(0, 0, 32, 48);
+            graphics.generateTexture('player', 32, 48);
+            graphics.destroy();
+        }
 
-        // Create a simple rectangle as placeholder
-        const graphics = scene.add.graphics();
-        graphics.fillStyle(0x4a90e2, 1);
-        graphics.fillRect(0, 0, 32, 48);
-        graphics.generateTexture('player', 32, 48);
-        graphics.destroy();
-
-        this.sprite.setTexture('player');
+        // Create player sprite with the texture
+        this.sprite = scene.physics.add.sprite(x, y, 'player');
 
         // Physics properties
         this.sprite.setCollideWorldBounds(true);

@@ -13,16 +13,45 @@ export default class Level1Scene extends Phaser.Scene {
         this.collectedItems = [];
     }
 
-    async preload() {
+    preload() {
+        console.log('Level1Scene: Starting preload...');
+
         // Load level configuration
-        this.load.json('level1_config', '/assets/data/level_config/level1_config.json');
-        this.load.json('level1_dialogues', '/assets/data/dialogues/level1_dialogues.json');
+        this.load.json('level1_config', '/data/level_config/level1_config.json');
+        this.load.json('level1_dialogues', '/data/dialogues/level1_dialogues.json');
+
+        // Add loading error handlers
+        this.load.on('loaderror', (file) => {
+            console.error('Error loading file:', file.key, file.url);
+        });
+
+        this.load.on('complete', () => {
+            console.log('Level1Scene: Preload complete');
+        });
     }
 
     create() {
+        console.log('Level1Scene: Starting create...');
+
         // Load configurations
         this.levelConfig = this.cache.json.get('level1_config');
         this.dialogues = this.cache.json.get('level1_dialogues');
+
+        // Check if data loaded successfully
+        if (!this.levelConfig) {
+            console.error('Failed to load level1_config.json');
+            this.add.text(400, 300, 'Error: Failed to load level configuration', {
+                font: '20px Arial',
+                fill: '#ff0000'
+            });
+            return;
+        }
+
+        if (!this.dialogues) {
+            console.error('Failed to load level1_dialogues.json');
+        }
+
+        console.log('Level config loaded:', this.levelConfig);
 
         // Set world bounds
         this.physics.world.setBounds(0, 0, this.levelConfig.environment.worldWidth, 800);

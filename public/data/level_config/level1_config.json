@@ -1,0 +1,112 @@
+{
+  "levelName": "Reception",
+  "levelNumber": 1,
+  "environment": {
+    "backgroundColor": "#e8f4f8",
+    "gravity": 1200,
+    "worldWidth": 3200,
+    "worldHeight": 1600
+  },
+  "player": {
+    "startPosition": {"x": 150, "y": 600},
+    "walkSpeed": 120,
+    "runSpeed": 240,
+    "jumpForce": -400,
+    "maxStamina": 100
+  },
+  "objectives": [
+    {
+      "id": "obj_01",
+      "type": "primary",
+      "description": "Enter Saint Cross Hospital",
+      "completed": false,
+      "required": true
+    },
+    {
+      "id": "obj_02",
+      "type": "primary",
+      "description": "Complete registration at reception",
+      "completed": false,
+      "required": true
+    },
+    {
+      "id": "obj_03",
+      "type": "primary",
+      "description": "Obtain visitor pass",
+      "completed": false,
+      "required": true
+    },
+    {
+      "id": "obj_04",
+      "type": "primary",
+      "description": "Find hospital map",
+      "completed": false,
+      "required": true
+    },
+    {
+      "id": "obj_05",
+      "type": "primary",
+      "description": "Retrieve Fiona's admission papers",
+      "completed": false,
+      "required": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_receptionist",
+      "type": "receptionist",
+      "name": "Sarah",
+      "position": {"x": 1000, "y": 600},
+      "behavior": "stationary_lookpattern",
+      "detectionRange": 150,
+      "detectionAngle": 180,
+      "suspicionRate": 15,
+      "alertThreshold": 50,
+      "dialogue": "reception_sarah"
+    },
+    {
+      "id": "npc_guard",
+      "type": "security",
+      "name": "Marcus",
+      "position": {"x": 1600, "y": 600},
+      "behavior": "patrol",
+      "patrolPoints": [
+        {"x": 1600, "y": 600},
+        {"x": 2000, "y": 600}
+      ],
+      "patrolSpeed": 80,
+      "detectionRange": 200,
+      "detectionAngle": 90,
+      "suspicionRate": 20,
+      "alertThreshold": 40,
+      "dialogue": "security_marcus"
+    },
+    {
+      "id": "npc_william",
+      "type": "ally",
+      "name": "William",
+      "position": {"x": 500, "y": 600},
+      "behavior": "stationary",
+      "interactable": true,
+      "dialogue": "william_intro"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "reception_desk",
+      "type": "desk",
+      "position": {"x": 1000, "y": 580},
+      "width": 128,
+      "height": 64,
+      "interactPrompt": "Press E to search desk"
+    },
+    {
+      "id": "filing_cabinet",
+      "type": "cabinet",
+      "position": {"x": 1200, "y": 580},
+      "width": 64,
+      "height": 96,
+      "interactPrompt": "Press E to search cabinet"
+    }
+  ]
+}

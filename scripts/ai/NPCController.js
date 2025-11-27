@@ -3,15 +3,18 @@ export default class NPCController {
         this.scene = scene;
         this.config = config;
 
-        // Create NPC sprite (placeholder)
-        const graphics = scene.add.graphics();
-        const color = this.getColorForType(config.type);
-        graphics.fillStyle(color, 1);
-        graphics.fillRect(0, 0, 32, 48);
-        graphics.generateTexture(`npc_${config.id}`, 32, 48);
-        graphics.destroy();
+        // Create NPC sprite (placeholder) - only if texture doesn't exist
+        const textureKey = `npc_${config.id}`;
+        if (!scene.textures.exists(textureKey)) {
+            const graphics = scene.add.graphics();
+            const color = this.getColorForType(config.type);
+            graphics.fillStyle(color, 1);
+            graphics.fillRect(0, 0, 32, 48);
+            graphics.generateTexture(textureKey, 32, 48);
+            graphics.destroy();
+        }
 
-        this.sprite = scene.physics.add.sprite(config.position.x, config.position.y, `npc_${config.id}`);
+        this.sprite = scene.physics.add.sprite(config.position.x, config.position.y, textureKey);
         this.sprite.setCollideWorldBounds(true);
 
         // Properties

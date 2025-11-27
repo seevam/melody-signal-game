@@ -1,0 +1,113 @@
+{
+  "reception_sarah": {
+    "greeting": {
+      "text": "Welcome to Saint Cross Hospital. How may I help you?",
+      "speaker": "Sarah",
+      "responses": [
+        {
+          "text": "I'm here to visit a patient.",
+          "nextNode": "registration_start"
+        },
+        {
+          "text": "Just looking around.",
+          "nextNode": "suspicious_response",
+          "suspicionIncrease": 10
+        }
+      ]
+    },
+    "registration_start": {
+      "text": "Of course. I'll need some information. What is your relationship to the patient?",
+      "speaker": "Sarah",
+      "responses": [
+        {
+          "text": "I'm her brother.",
+          "nextNode": "question_id",
+          "correct": true
+        },
+        {
+          "text": "Just a friend.",
+          "nextNode": "access_denied"
+        }
+      ]
+    },
+    "question_id": {
+      "text": "Do you have identification?",
+      "speaker": "Sarah",
+      "responses": [
+        {
+          "text": "Yes, here's my ID.",
+          "nextNode": "registration_complete",
+          "correct": true
+        },
+        {
+          "text": "I forgot it at home.",
+          "nextNode": "suspicious_response",
+          "suspicionIncrease": 20
+        }
+      ]
+    },
+    "registration_complete": {
+      "text": "Everything looks in order. Feel free to look around. Visiting hours end at 8 PM.",
+      "speaker": "Sarah",
+      "action": "complete_registration",
+      "objectiveComplete": "obj_02"
+    },
+    "access_denied": {
+      "text": "I'm sorry, but we can only allow immediate family members to visit at this time.",
+      "speaker": "Sarah",
+      "action": "fail_registration"
+    },
+    "suspicious_response": {
+      "text": "I see... Well, please stay in the public areas.",
+      "speaker": "Sarah",
+      "suspicionIncrease": 15
+    }
+  },
+  "william_intro": {
+    "first_meeting": {
+      "text": "Hey there, new here? You look a bit lost.",
+      "speaker": "William",
+      "responses": [
+        {
+          "text": "Yes, visiting someone.",
+          "nextNode": "william_helpful"
+        },
+        {
+          "text": "Just looking around.",
+          "nextNode": "william_casual"
+        },
+        {
+          "text": "Do you know about a patient named Fiona?",
+          "nextNode": "william_fiona"
+        }
+      ]
+    },
+    "william_helpful": {
+      "text": "Sorry to hear that. This place can be confusing. If you need help, just ask.",
+      "speaker": "William",
+      "action": "reveal_hint"
+    },
+    "william_fiona": {
+      "text": "Fiona... I think I heard that name. You might want to check with the receptionist.",
+      "speaker": "William",
+      "action": "reveal_hint",
+      "objectiveComplete": "obj_07"
+    },
+    "william_casual": {
+      "text": "Fair enough. Good luck with whatever you're doing.",
+      "speaker": "William"
+    }
+  },
+  "security_marcus": {
+    "patrol_encounter": {
+      "text": "Afternoon. Stay in the public areas please.",
+      "speaker": "Marcus"
+    },
+    "no_pass": {
+      "text": "Hey! You're not supposed to be here!",
+      "speaker": "Marcus",
+      "action": "initiate_chase",
+      "suspicionIncrease": 40
+    }
+  }
+}
